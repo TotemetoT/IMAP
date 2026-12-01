@@ -3,26 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMap: MCM</title>
+    <title>Captain's Cartography</title>
 
     <link rel="stylesheet" href="../../style.css">
     <script src="../../script.js"></script>
 
-    <!-- <script>alert("Please Note:\n\nSome rooms may be labeled differently then they appear");</script> -->
-
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            /* padding: 20px; */
-            font-family: Arial, sans-serif;
-            background: #f3f3f3;
-            overflow:hidden;
-        }
-
         /*
          * Main layout
          *
@@ -245,9 +231,15 @@
     </style>
 </head>
 
-<body data-building="LUTR">
+<body data-building="FORBES">
         <!-- NavBar -->
     <div id="navbar-placeholder"></div>
+
+    <div class="main-layout">
+
+        <!--
+            INFORMATION PANEL
+        -->
 
     <div class="main-layout">
 
@@ -279,23 +271,869 @@
 
             <!-- FLOOR 1 -->
             <div class="active floor" id="floor-1">
-                <img src="Floors/LUTR_1.png" class="floorplan-image">
+                <img src="Floors/FORBES_1.jpg" class="floorplan-image">
                 <svg
                     class="room-overlay"
                     viewBox="0 0 1000 1000"
                     preserveAspectRatio="none"
                 >
 
-                    <!-- LUTR 105 -->
+                    <!-- FORBES 1002 -->
                     <polygon
                         class="room"
-                        data-room="105"
-                        data-name="LUTR 105"
+                        data-room="1002"
+                        data-name="Forbes 1002"
                         points="
-                            30,255
-                            100,255
-                            100,417
-                            30,417
+                            31,309
+                            98,309
+                            98,448
+                            31,448
+                        "
+                    />
+
+                    <!-- FORBES 1007 -->
+                    <polygon
+                        class="room"
+                        data-room="1007"
+                        data-name="Forbes 1007"
+                        points="
+                            31,451
+                            98,451
+                            98,483
+                            31,483
+                        "
+                    />
+
+                    <!-- FORBES 1009 -->
+                    <polygon
+                        class="room"
+                        data-room="1009"
+                        data-name="Forbes 1009"
+                        points="
+                            31,488
+                            98,488
+                            98,629
+                            31,629
+                        "
+                    />
+
+                    <!-- FORBES 1013 -->
+                    <polygon
+                        class="room"
+                        data-room="1013"
+                        data-name="Forbes 1013"
+                        points="
+                            31,637
+                            98,637
+                            98,669
+                            31,669
+                        "
+                    />
+
+                    <!-- FORBES 1015 -->
+                    <polygon
+                        class="room"
+                        data-room="1015"
+                        data-name="Forbes 1015"
+                        points="
+                            31,672
+                            98,672
+                            98,812
+                            31,812
+                        "
+                    />
+
+                    <!-- FORBES 1001 -->
+                    <polygon
+                        class="room"
+                        data-room="1001"
+                        data-name="Forbes 1001"
+                        points="
+                            126,261
+                            154,261
+                            154,296
+                            126,296
+                        "
+                    />
+
+                    <!-- FORBES 1003 -->
+                    <polygon
+                        class="room"
+                        data-room="1003"
+                        data-name="Forbes 1003"
+                        points="
+                            126,298
+                            154,298
+                            154,333
+                            126,333
+                        "
+                    />
+
+                    <!-- FORBES 1004 -->
+                    <polygon
+                        class="room"
+                        data-room="1004"
+                        data-name="Forbes 1004"
+                        points="
+                            126,337
+                            154,337
+                            154,372
+                            126,372
+                        "
+                    />
+
+                    <!-- FORBES 1005 -->
+                    <polygon
+                        class="room"
+                        data-room="1005"
+                        data-name="Forbes 1005"
+                        points="
+                            126,373
+                            154,373
+                            154,409
+                            126,409
+                        "
+                    />
+
+                    <!-- FORBES 1006 -->
+                    <polygon
+                        class="room"
+                        data-room="1006"
+                        data-name="Forbes 1006"
+                        points="
+                            126,413
+                            154,413
+                            154,446
+                            126,446
+                        "
+                    />
+
+                    <!-- FORBES 1008 -->
+                    <polygon
+                        class="room"
+                        data-room="1008"
+                        data-name="Forbes 1008"
+                        points="
+                            126,448
+                            154,448
+                            154,484
+                            126,484
+                        "
+                    />
+
+                    <!-- FORBES 1016 -->
+                    <polygon
+                        class="room"
+                        data-room="1016"
+                        data-name="Forbes 1016"
+                        points="
+                            124,812
+                            145,812
+                            145,859
+                            124,859
+                        "
+                    />
+
+                    <!-- FORBES 1017 -->
+                    <polygon
+                        class="room"
+                        data-room="1017"
+                        data-name="Forbes 1017"
+                        points="
+                            169,812
+                            147,812
+                            147,859
+                            169,859
+                        "
+                    />
+
+                    <!-- FORBES 1021B -->
+                    <polygon
+                        class="room"
+                        data-room="1021B"
+                        data-name="Forbes 1021B"
+                        points="
+                            171,812
+                            193,812
+                            209,845
+                            202,860
+                            171,860
+                        "
+                    />
+
+                    <!-- FORBES 1022 -->
+                    <polygon
+                        class="room"
+                        data-room="1022"
+                        data-name="Forbes 1022"
+                        points="
+                            197,486
+                            336,486
+                            336,690
+                            197,690
+                        "
+                    />
+
+                    <!-- FORBES 1021 -->
+                    <polygon
+                        class="room"
+                        data-room="1021"
+                        data-name="Forbes 1021"
+                        points="
+                            194,785
+                            202,785
+                            232,771
+                            240,813
+                            224,826
+                            211,841
+                            194,809
+                        "
+                    />
+
+                    <!-- FORBES 1023 -->
+                    <polygon
+                        class="room"
+                        data-room="1023"
+                        data-name="Forbes 1023"
+                        points="
+                            301,772
+                            325,772
+                            325,786
+                            359,786
+                            359,857
+                            331,857
+                            313,830
+                            292,813
+                        "
+                    />
+
+                    <!-- FORBES 1016 -->
+                    <polygon
+                        class="room"
+                        data-room="1016"
+                        data-name="Forbes 1016"
+                        points="
+                            124,812
+                            145,812
+                            145,859
+                            124,859
+                        "
+                    />
+
+                    <!-- FORBES 1026 -->
+                    <polygon
+                        class="room"
+                        data-room="1026"
+                        data-name="Forbes 1026"
+                        points="
+                            342,633
+                            405,633
+                            405,703
+                            342,703
+                        "
+                    />
+
+                    <!-- FORBES 1028 -->
+                    <polygon
+                        class="room"
+                        data-room="1028"
+                        data-name="Forbes 1028"
+                        points="
+                            407,633
+                            407,703
+                            475,703
+                            475,633
+                        "
+                    />
+
+                    <!-- FORBES 1027 -->
+                    <polygon
+                        class="room"
+                        data-room="1027"
+                        data-name="Forbes 1027"
+                        points="
+                            383,751
+                            475,751
+                            475,856
+                            383,856
+                        "
+                    />
+
+                    <!-- FORBES 1025 -->
+                    <polygon
+                        class="room"
+                        data-room="1025"
+                        data-name="Forbes 1025"
+                        points="
+                            361,751
+                            361,856
+                            382,856
+                            382,751
+                        "
+                    />
+
+                    <!-- FORBES 1034 -->
+                    <polygon
+                        class="room"
+                        data-room="1034"
+                        data-name="Forbes 1034"
+                        points="
+                            590,632
+                            657,632
+                            657,703
+                            590,703
+                        "
+                    />
+
+                    <!-- FORBES 1033 -->
+                    <polygon
+                        class="room"
+                        data-room="1033"
+                        data-name="Forbes 1033"
+                        points="
+                            589,753
+                            589,859
+                            679,859
+                            679,753
+                        "
+                    />
+
+                    <!-- FORBES 1039 -->
+                    <polygon
+                        class="room"
+                        data-room="1039"
+                        data-name="Forbes 1039"
+                        points="
+                            727,753
+                            816,753
+                            816,859
+                            727,859
+                        "
+                    />
+
+                    <!-- FORBES 1041 -->
+                    <polygon
+                        class="room"
+                        data-room="1041"
+                        data-name="Forbes 1041"
+                        points="
+                            847,753
+                            821,753
+                            821,859
+                            847,859
+                        "
+                    />
+
+                    <!-- FORBES 1040 -->
+                    <polygon
+                        class="room"
+                        data-room="1040"
+                        data-name="Forbes 1040"
+                        points="
+                            779,633
+                            846,633
+                            846,678
+                            851,678
+                            851,703
+                            779,703
+                        "
+                    />
+
+                    <!-- FORBES 1049 -->
+                    <polygon
+                        class="room"
+                        data-room="1049"
+                        data-name="Forbes 1049"
+                        points="
+                            704,347
+                            770,347
+                            770,533
+                            704,533
+                        "
+                    />
+
+                    <!-- FORBES 1054 -->
+                    <polygon
+                        class="room"
+                        data-room="1054"
+                        data-name="Forbes 1054"
+                        points="
+                            788,347
+                            813,347
+                            813,376
+                            788,376
+                        "
+                    />
+
+                    <!-- FORBES 1053 -->
+                    <polygon
+                        class="room"
+                        data-room="1053"
+                        data-name="Forbes 1053"
+                        points="
+                            788,379
+                            813,379
+                            813,408
+                            788,408
+                        "
+                    />
+
+                    <!-- FORBES 1052 -->
+                    <polygon
+                        class="room"
+                        data-room="1052"
+                        data-name="Forbes 1052"
+                        points="
+                            788,410
+                            813,410
+                            813,439
+                            788,439
+                        "
+                    />
+
+                    <!-- FORBES 1051 -->
+                    <polygon
+                        class="room"
+                        data-room="1051"
+                        data-name="Forbes 1051"
+                        points="
+                            788,443
+                            813,443
+                            813,470
+                            788,470
+                        "
+                    />
+
+                    <!-- FORBES 1050 -->
+                    <polygon
+                        class="room"
+                        data-room="1050"
+                        data-name="Forbes 1050"
+                        points="
+                            788,473
+                            813,473
+                            813,500
+                            788,500
+                        "
+                    />
+
+                    <!-- FORBES 1048 -->
+                    <polygon
+                        class="room"
+                        data-room="1048"
+                        data-name="Forbes 1048"
+                        points="
+                            788,530
+                            813,530
+                            813,504
+                            788,504
+                        "
+                    />
+
+                    <!-- FORBES 1047 -->
+                    <polygon
+                        class="room"
+                        data-room="1047"
+                        data-name="Forbes 1047"
+                        points="
+                            788,563
+                            813,563
+                            813,534
+                            788,534
+                        "
+                    />
+
+                    <!-- FORBES 1057 -->
+                    <polygon
+                        class="room"
+                        data-room="1057"
+                        data-name="Forbes 1057"
+                        points="
+                            788,310
+                            813,310
+                            813,183
+                            788,183
+                        "
+                    />
+
+                    <!-- FORBES 1055 -->
+                    <polygon
+                        class="room"
+                        data-room="1055"
+                        data-name="Forbes 1055"
+                        points="
+                            705,290
+                            769,290
+                            769,345
+                            705,345
+                        "
+                    />
+
+                    <!-- FORBES 1046 -->
+                    <polygon
+                        class="room"
+                        data-room="1046"
+                        data-name="Forbes 1046"
+                        points="
+                            726,226
+                            769,226
+                            769,288
+                            726,288
+                        "
+                    />
+
+                    <!-- FORBES 1058 -->
+                    <polygon
+                        class="room"
+                        data-room="1058"
+                        data-name="Forbes 1058"
+                        points="
+                            726,165
+                            726,225
+                            769,225
+                            769,165
+                        "
+                    />
+
+                    <!-- FORBES 1060 -->
+                    <polygon
+                        class="room"
+                        data-room="1060"
+                        data-name="Forbes 1060"
+                        points="
+                            726,100
+                            769,100
+                            769,161
+                            726,161
+                        "
+                    />
+
+                    <!-- FORBES 1079 -->
+                    <polygon
+                        class="room"
+                        data-room="1079"
+                        data-name="Forbes 1079"
+                        points="
+                            567,563
+                            592,563
+                            592,535
+                            567,535
+                        "
+                    />
+
+                    <!-- FORBES 1078 -->
+                    <polygon
+                        class="room"
+                        data-room="1078"
+                        data-name="Forbes 1078"
+                        points="
+                            567,533
+                            592,533
+                            592,506
+                            567,506
+                        "
+                    />
+
+                    <!-- FORBES 1075 -->
+                    <polygon
+                        class="room"
+                        data-room="1075"
+                        data-name="Forbes 1075"
+                        points="
+                            567,503
+                            592,503
+                            592,475
+                            567,475
+                        "
+                    />
+
+                    <!-- FORBES 1074 -->
+                    <polygon
+                        class="room"
+                        data-room="1074"
+                        data-name="Forbes 1074"
+                        points="
+                            567,473
+                            592,473
+                            592,443
+                            567,443
+                        "
+                    />
+
+                    <!-- FORBES 1073 -->
+                    <polygon
+                        class="room"
+                        data-room="1073"
+                        data-name="Forbes 1073"
+                        points="
+                            567,439
+                            592,439
+                            592,412
+                            567,412
+                        "
+                    />
+
+                    <!-- FORBES 1072 -->
+                    <polygon
+                        class="room"
+                        data-room="1072"
+                        data-name="Forbes 1072"
+                        points="
+                            567,409
+                            592,409
+                            592,383
+                            567,383
+                        "
+                    />
+
+                    <!-- FORBES 1071 -->
+                    <polygon
+                        class="room"
+                        data-room="1071"
+                        data-name="Forbes 1071"
+                        points="
+                            567,381
+                            592,381
+                            592,357
+                            567,357
+                        "
+                    />
+
+                    <!-- FORBES 1069 -->
+                    <polygon
+                        class="room"
+                        data-room="1069"
+                        data-name="Forbes 1069"
+                        points="
+                            567,137
+                            592,137
+                            592,109
+                            567,109
+                        "
+                    />
+
+                    <!-- FORBES 1068 -->
+                    <polygon
+                        class="room"
+                        data-room="1068"
+                        data-name="Forbes 1068"
+                        points="
+                            567,73
+                            592,73
+                            592,106
+                            567,106
+                        "
+                    />
+
+                    <!-- FORBES 1062C -->
+                    <polygon
+                        class="room"
+                        data-room="1062C"
+                        data-name="Forbes 1062C"
+                        points="
+                            611,102
+                            611,161
+                            644,161
+                            644,102
+                        "
+                    />
+
+                    <!-- FORBES 1062B -->
+                    <polygon
+                        class="room"
+                        data-room="1062B"
+                        data-name="Forbes 1062B"
+                        points="
+                            646,161
+                            672,161
+                            672,102
+                            646,102
+                        "
+                    />
+
+                    <!-- FORBES 1062A -->
+                    <polygon
+                        class="room"
+                        data-room="1062A"
+                        data-name="Forbes 1062A"
+                        points="
+                            674,102
+                            674,161
+                            709,161
+                            709,102
+                        "
+                    />
+
+                    <!-- FORBES 1062E -->
+                    <polygon
+                        class="room"
+                        data-room="1062E"
+                        data-name="Forbes 1062E"
+                        points="
+                            611,191
+                            633,191
+                            633,249
+                            611,249
+                        "
+                    />
+
+                    <!-- FORBES 1062F -->
+                    <polygon
+                        class="room"
+                        data-room="1062F"
+                        data-name="Forbes 1062F"
+                        points="
+                            611,250
+                            648,250
+                            648,289
+                            611,289
+                        "
+                    />
+
+                    <!-- FORBES 1062K -->
+                    <polygon
+                        class="room"
+                        data-room="1062K"
+                        data-name="Forbes 1062K"
+                        points="
+                            650,250
+                            710,250
+                            710,289
+                            650,289
+                        "
+                    />
+
+                    <!-- FORBES 1062G -->
+                    <polygon
+                        class="room"
+                        data-room="1062G"
+                        data-name="Forbes 1062G"
+                        points="
+                            650,190
+                            671,190
+                            671,250
+                            650,250
+                        "
+                    />
+
+                    <!-- FORBES 1062H -->
+                    <polygon
+                        class="room"
+                        data-room="1062H"
+                        data-name="Forbes 1062H"
+                        points="
+                            672,190
+                            672,250
+                            691,250
+                            691,190
+                        "
+                    />
+
+                    <!-- FORBES 1062J -->
+                    <polygon
+                        class="room"
+                        data-room="1062J"
+                        data-name="Forbes 1062J"
+                        points="
+                            693,190
+                            709,190
+                            709,250
+                            693,250
+                        "
+                    />
+
+                    <!-- FORBES 1070B -->
+                    <polygon
+                        class="room"
+                        data-room="1070B"
+                        data-name="Forbes 1070B"
+                        points="
+                            611,291
+                            648,291
+                            648,347
+                            638,347
+                            638,331
+                            611,331
+                        "
+                    />
+
+                    <!-- FORBES 1070D -->
+                    <polygon
+                        class="room"
+                        data-room="1070D"
+                        data-name="Forbes 1070D"
+                        points="
+                            650,291
+                            670,291
+                            670,347
+                            650,347
+                        "
+                    />
+
+                    <!-- FORBES 1070E -->
+                    <polygon
+                        class="room"
+                        data-room="1070E"
+                        data-name="Forbes 1070E"
+                        points="
+                            672,291
+                            703,291
+                            703,343
+                            685,343
+                            685,367
+                            672,367
+                        "
+                    />
+
+                    <!-- FORBES 1070G -->
+                    <polygon
+                        class="room"
+                        data-room="1070G"
+                        data-name="Forbes 1070G"
+                        points="
+                            672,371
+                            702,371
+                            702,405
+                            672,405
+                        "
+                    />
+
+                    <!-- FORBES 1070H -->
+                    <polygon
+                        class="room"
+                        data-room="1070H"
+                        data-name="Forbes 1070H"
+                        points="
+                            672,408
+                            702,408
+                            702,443
+                            672,443
+                        "
+                    />
+
+                    <!-- FORBES 1070J -->
+                    <polygon
+                        class="room"
+                        data-room="1070J"
+                        data-name="Forbes 1070J"
+                        points="
+                            649,424
+                            670,424
+                            670,461
+                            649,461
+                        "
+                    />
+
+                    <!-- FORBES 1070K -->
+                    <polygon
+                        class="room"
+                        data-room="1070K"
+                        data-name="Forbes 1070K"
+                        points="
+                            627,424
+                            647,424
+                            647,461
+                            627,461
                         "
                     />
 
@@ -304,52 +1142,1699 @@
 
             <!-- FLOOR 2 -->
             <div class="floor" id="floor-2">
-                <img src="Floors/LUTR_2.png" class="floorplan-image">
+                <img src="Floors/FORBES_2.jpg" class="floorplan-image">
 
                 <svg 
                     class="room-overlay"
                     viewBox="0 0 1000 1000"
                     preserveAspectRatio="none"
                 >
-                    <!-- LUTR 204 -->
+
+\
+                    <!-- FORBES 2077 -->
                     <polygon
                         class="room"
-                        data-room="204"
-                        data-name="LUTR 204"
+                        data-room="2077"
+                        data-name="Forbes 2077"
                         points="
-                            10,275
-                            78,275
-                            78,398
-                            10,398
+                            692,134
+                            714,134
+                            714,164
+                            692,164
                         "
                     />
 
+                    <!-- FORBES 2076 -->
+                    <polygon
+                        class="room"
+                        data-room="2076"
+                        data-name="Forbes 2076"
+                        points="
+                            692,169
+                            714,169
+                            714,203
+                            692,203
+                        "
+                    />
+
+                    <!-- FORBES 2075 -->
+                    <polygon
+                        class="room"
+                        data-room="2075"
+                        data-name="Forbes 2075"
+                        points="
+                            692,208
+                            714,208
+                            714,242
+                            692,242
+                        "
+                    />
+
+                    <!-- FORBES 2073 -->
+                    <polygon
+                        class="room"
+                        data-room="2073"
+                        data-name="Forbes 2073"
+                        points="
+                            692,246
+                            714,246
+                            714,280
+                            692,280
+                        "
+                    />
+
+                    <!-- FORBES 2072 -->
+                    <polygon
+                        class="room"
+                        data-room="2072"
+                        data-name="Forbes 2072"
+                        points="
+                            692,283
+                            714,283
+                            714,330
+                            692,330
+                        "
+                    />
+
+                    <!-- FORBES 2071 -->
+                    <polygon
+                        class="room"
+                        data-room="2071"
+                        data-name="Forbes 2071"
+                        points="
+                            692,334
+                            714,334
+                            714,369
+                            692,369
+                        "
+                    />
+
+                    <!-- FORBES 2068 -->
+                    <polygon
+                        class="room"
+                        data-room="2068"
+                        data-name="Forbes 2068"
+                        points="
+                            692,455
+                            714,455
+                            714,488
+                            692,488
+                        "
+                    />
+
+                    <!-- FORBES 2067 -->
+                    <polygon
+                        class="room"
+                        data-room="2067"
+                        data-name="Forbes 2067"
+                        points="
+                            692,493
+                            714,493
+                            714,526
+                            692,526
+                        "
+                    />
+
+                    <!-- FORBES 2066 -->
+                    <polygon
+                        class="room"
+                        data-room="2066"
+                        data-name="Forbes 2066"
+                        points="
+                            692,529
+                            714,529
+                            714,561
+                            692,561
+                        "
+                    />
+
+                    <!-- FORBES 2065 -->
+                    <polygon
+                        class="room"
+                        data-room="2065"
+                        data-name="Forbes 2065"
+                        points="
+                            692,566
+                            714,566
+                            714,599
+                            692,599
+                        "
+                    />
+
+                    <!-- FORBES 2063 -->
+                    <polygon
+                        class="room"
+                        data-room="2063"
+                        data-name="Forbes 2063"
+                        points="
+                            692,604
+                            714,604
+                            714,634
+                            692,634
+                        "
+                    />
+
+                    <!-- FORBES 2062 -->
+                    <polygon
+                        class="room"
+                        data-room="2062"
+                        data-name="Forbes 2062"
+                        points="
+                            692,638
+                            714,638
+                            714,670
+                            692,670
+                        "
+                    />
+
+                    <!-- FORBES 2064 -->
+                    <polygon
+                        class="room"
+                        data-room="2064"
+                        data-name="Forbes 2064"
+                        points="
+                            631,568
+                            674,568
+                            674,638
+                            631,638
+                        "
+                    />
+
+                    <!-- FORBES 2061 -->
+                    <polygon
+                        class="room"
+                        data-room="2061"
+                        data-name="Forbes 2061"
+                        points="
+                            586,568
+                            630,568
+                            630,638
+                            586,638
+                            
+                        "
+                    />
+
+                    <!-- FORBES 2070A -->
+                    <polygon
+                        class="room"
+                        data-room="2070A"
+                        data-name="Forbes 2070A"
+                        points="
+                            622,453
+                            622,561
+                            674,561
+                            674,453
+                        "
+                    />
+
+                    <!-- FORBES 2070B -->
+                    <polygon
+                        class="room"
+                        data-room="2070B"
+                        data-name="Forbes 2070B"
+                        points="
+                            586,561
+                            586,453
+                            620,453
+                            620,561
+                        "
+                    />
+
+                    <!-- FORBES 2070C -->
+                    <polygon
+                        class="room"
+                        data-room="2070C"
+                        data-name="Forbes 2070C"
+                        points="
+                            530,454
+                            583,454
+                            583,553
+                            530,553
+                        "
+                    />
+
+                    <!-- FORBES 2070D -->
+                    <polygon
+                        class="room"
+                        data-room="2070D"
+                        data-name="Forbes 2070D"
+                        points="
+                            530,287
+                            530,402
+                            566,408
+                            602,402
+                            602,287
+                        "
+                    />
+
+                    <!-- FORBES 2070E -->
+                    <polygon
+                        class="room"
+                        data-room="2070E"
+                        data-name="Forbes 2070E"
+                        points="
+                            605,287
+                            676,287
+                            676,402
+                            639,407
+                            605,402
+                        "
+                    />
+
+                    <!-- FORBES 2074 -->
+                    <polygon
+                        class="room"
+                        data-room="2074"
+                        data-name="Forbes 2074"
+                        points="
+                            622,169
+                            675,169
+                            675,283
+                            622,283
+                        "
+                    />
+
+                    <!-- FORBES 2090 -->
+                    <polygon
+                        class="room"
+                        data-room="2090"
+                        data-name="Forbes 2090"
+                        points="
+                            530,169
+                            530,283
+                            584,283
+                            584,169
+                        "
+                    />
+
+                    <!-- FORBES 2097 -->
+                    <polygon
+                        class="room"
+                        data-room="2097"
+                        data-name="Forbes 2097"
+                        points="
+                            491,640
+                            513,640
+                            513,673
+                            491,673
+                        "
+                    />
+
+                    <!-- FORBES 2096 -->
+                    <polygon
+                        class="room"
+                        data-room="2096"
+                        data-name="Forbes 2096"
+                        points="
+                            491,637
+                            513,637
+                            513,604
+                            491,604
+                        "
+                    />
+
+                    <!-- FORBES 2093 -->
+                    <polygon
+                        class="room"
+                        data-room="2093"
+                        data-name="Forbes 2093"
+                        points="
+                            491,600
+                            513,600
+                            513,567
+                            491,567
+                        "
+                    />
+
+                    <!-- FORBES 2092 -->
+                    <polygon
+                        class="room"
+                        data-room="2092"
+                        data-name="Forbes 2092"
+                        points="
+                            491,564
+                            513,564
+                            513,529
+                            491,529
+                        "
+                    />
+
+                    <!-- FORBES 2091 -->
+                    <polygon
+                        class="room"
+                        data-room="2091"
+                        data-name="Forbes 2091"
+                        points="
+                            491,424
+                            513,424
+                            513,526
+                            491,526
+                        "
+                    />
+
+                    <!-- FORBES 2089 -->
+                    <polygon
+                        class="room"
+                        data-room="2089"
+                        data-name="Forbes 2089"
+                        points="
+                            491,166
+                            513,166
+                            513,88
+                            491,88
+                        "
+                    />
+
+                    <!-- FORBES 2088 -->
+                    <polygon
+                        class="room"
+                        data-room="2088"
+                        data-name="Forbes 2088"
+                        points="
+                            492,85
+                            492,23
+                            558,23
+                            558,85
+                        "
+                    />
+
+                    <!-- FORBES 2084A -->
+                    <polygon
+                        class="room"
+                        data-room="2084A"
+                        data-name="Forbes 2084A"
+                        points="
+                            602,85
+                            619,85
+                            619,23
+                            602,23
+                        "
+                    />
+
+
+                    <!-- FORBES 2081 -->
+                    <polygon
+                        class="room"
+                        data-room="2081"
+                        data-name="Forbes 2081"
+                        points="
+                            620,85
+                            620,23
+                            657,23
+                            657,85
+                        "
+                    />
+
+                    <!-- FORBES 2078A -->
+                    <polygon
+                        class="room"
+                        data-room="2078A"
+                        data-name="Forbes 2078A"
+                        points="
+                            659,23
+                            659,52
+                            674,52
+                            674,23
+                        "
+                    />
+
+                    <!-- FORBES 2078B -->
+                    <polygon
+                        class="room"
+                        data-room="2078B"
+                        data-name="Forbes 2078B"
+                        points="
+                            659,53
+                            659,85
+                            674,85
+                            674,53
+                        "
+                    />
+
+                    <!-- FORBES 2078 -->
+                    <polygon
+                        class="room"
+                        data-room="2078"
+                        data-name="Forbes 2078"
+                        points="
+                            676,23
+                            676,85
+                            692,85
+                            692,23
+                        "
+                    />
+
+
+                    <!-- FORBES 2082 -->
+                    <polygon
+                        class="room"
+                        data-room="2082"
+                        data-name="Forbes 2082"
+                        points="
+                            622,120
+                            638,120
+                            638,166
+                            622,166
+                        "
+                    />
+
+
+                    <!-- FORBES 2080 -->
+                    <polygon
+                        class="room"
+                        data-room="2080"
+                        data-name="Forbes 2080"
+                        points="
+                            641,120
+                            658,120
+                            658,166
+                            641,166
+                        "
+                    />
+
+
+                    <!-- FORBES 2079 -->
+                    <polygon
+                        class="room"
+                        data-room="2079"
+                        data-name="Forbes 2079"
+                        points="
+                            659,120
+                            659,166
+                            675,166
+                            675,120
+                        "
+                    />
+
+
+                    <!-- FORBES 2057 -->
+                    <polygon
+                        class="room"
+                        data-room="2057"
+                        data-name="Forbes 2057"
+                        points="
+                            654,721
+                            654,786
+                            697,786
+                            697,721
+                        "
+                    />
+
+
+                    <!-- FORBES 2058 -->
+                    <polygon
+                        class="room"
+                        data-room="2058"
+                        data-name="Forbes 2058"
+                        points="
+                            680,824
+                            698,824
+                            698,917
+                            680,917
+                        "
+                    />
+
+
+                    <!-- FORBES 2056 -->
+                    <polygon
+                        class="room"
+                        data-room="2056"
+                        data-name="Forbes 2056"
+                        points="
+                            619,824
+                            619,917
+                            679,917
+                            679,824
+                        "
+                    />
+
+
+                    <!-- FORBES 2051 -->
+                    <polygon
+                        class="room"
+                        data-room="2051"
+                        data-name="Forbes 2051"
+                        points="
+                            587,824
+                            587,917
+                            526,917
+                            526,824
+                        "
+                    />
+
+
+                    <!-- FORBES 2052 -->
+                    <polygon
+                        class="room"
+                        data-room="2052"
+                        data-name="Forbes 2052"
+                        points="
+                            528,720
+                            572,720
+                            572,787
+                            528,787
+                        "
+                    />
+
+
+                    <!-- FORBES 2047 -->
+                    <polygon
+                        class="room"
+                        data-room="2047"
+                        data-name="Forbes 2047"
+                        points="
+                            446,780
+                            468,780
+                            468,721
+                            446,721
+                        "
+                    />
+
+
+                    <!-- FORBES 2045 -->
+                    <polygon
+                        class="room"
+                        data-room="2045"
+                        data-name="Forbes 2045"
+                        points="
+                            444,780
+                            444,721
+                            428,721
+                            428,780
+                        "
+                    />
+
+
+                    <!-- FORBES 2044 -->
+                    <polygon
+                        class="room"
+                        data-room="2044"
+                        data-name="Forbes 2044"
+                        points="
+                            426,780
+                            403,780
+                            403,721
+                            426,721
+                        "
+                    />
+
+
+                    <!-- FORBES 2042 -->
+                    <polygon
+                        class="room"
+                        data-room="2042"
+                        data-name="Forbes 2042"
+                        points="
+                            401,780
+                            360,780
+                            360,721
+                            401,721
+                        "
+                    />
+
+
+                    <!-- FORBES 2048 -->
+                    <polygon
+                        class="room"
+                        data-room="2048"
+                        data-name="Forbes 2048"
+                        points="
+                            472,822
+                            506,822
+                            506,900
+                            472,900
+                        "
+                    />
+
+
+                    <!-- FORBES 2043 -->
+                    <polygon
+                        class="room"
+                        data-room="2043"
+                        data-name="Forbes 2043"
+                        points="
+                            388,824
+                            450,824
+                            450,917
+                            388,917
+                        "
+                    />
+
+                    <!-- FORBES 2030 -->
+                    <polygon
+                        class="room"
+                        data-room="2030"
+                        data-name="Forbes 2030"
+                        points="
+                            263,592
+                            277,592
+                            277,653
+                            263,653
+                        "
+                    />
+
+                    <!-- FORBES 2031 -->
+                    <polygon
+                        class="room"
+                        data-room="2031"
+                        data-name="Forbes 2031"
+                        points="
+                            279,592
+                            293,592
+                            293,636
+                            279,636
+                        "
+                    />
+
+                    <!-- FORBES 2032 -->
+                    <polygon
+                        class="room"
+                        data-room="2032"
+                        data-name="Forbes 2032"
+                        points="
+                            295,592
+                            309,592
+                            309,636
+                            295,636
+                        "
+                    />
+
+                    <!-- FORBES 2033 -->
+                    <polygon
+                        class="room"
+                        data-room="2033"
+                        data-name="Forbes 2033"
+                        points="
+                            310,592
+                            310,636
+                            324,636
+                            324,592
+                        "
+                    />
+
+                    <!-- FORBES 2034 -->
+                    <polygon
+                        class="room"
+                        data-room="2034"
+                        data-name="Forbes 2034"
+                        points="
+                            326,592
+                            326,636
+                            340,636
+                            340,592
+                        "
+                    />
+
+                    <!-- FORBES 2035 -->
+                    <polygon
+                        class="room"
+                        data-room="2035"
+                        data-name="Forbes 2035"
+                        points="
+                            341,592
+                            341,653
+                            357,653
+                            357,592
+                        "
+                    />
+
+                    <!-- FORBES 2037 -->
+                    <polygon
+                        class="room"
+                        data-room="2037"
+                        data-name="Forbes 2037"
+                        points="
+                            335,657
+                            356,657
+                            356,685
+                            335,685
+                        "
+                    />
+
+                    <!-- FORBES 2038 -->
+                    <polygon
+                        class="room"
+                        data-room="2038"
+                        data-name="Forbes 2038"
+                        points="
+                            335,688
+                            356,688
+                            356,720
+                            335,720
+                        "
+                    />
+
+                    <!-- FORBES 2024 -->
+                    <polygon
+                        class="room"
+                        data-room="2024"
+                        data-name="Forbes 2024"
+                        points="
+                            295,715
+                            323,715
+                            323,689
+                            295,689
+                        "
+                    />
+
+                    <!-- FORBES 2040B -->
+                    <polygon
+                        class="room"
+                        data-room="2040B"
+                        data-name="Forbes 2040B"
+                        points="
+                            343,835
+                            353,835
+                            353,814
+                            360,814
+                            360,866
+                            343,866
+                        "
+                    />
+
+                    <!-- FORBES 2040 -->
+                    <polygon
+                        class="room"
+                        data-room="2040"
+                        data-name="Forbes 2040"
+                        points="
+                            327,880
+                            335,890
+                            341,871
+                            342,835
+                            333,835
+                        "
+                    />
+
+                    <!-- FORBES 2040D -->
+                    <polygon
+                        class="room"
+                        data-room="2040D"
+                        data-name="Forbes 2040D"
+                        points="
+                            337,890
+                            343,871
+                            360,871
+                            360,917
+                            351,917
+                            345,900
+                        "
+                    />
+
+                    <!-- FORBES 2022 -->
+                    <polygon
+                        class="room"
+                        data-room="2022"
+                        data-name="Forbes 2022"
+                        points="
+                            260,853
+                            265,853
+                            287,841
+                            292,881
+                            281,889
+                            273,901
+                            260,876
+                        "
+                    />
+
+                    <!-- FORBES 2022B -->
+                    <polygon
+                        class="room"
+                        data-room="2022B"
+                        data-name="Forbes 2022B"
+                        points="
+                            246,917
+                            267,917
+                            272,906
+                            259,876
+                            246,876
+                        "
+                    />
+
+                    <!-- FORBES 2021 -->
+                    <polygon
+                        class="room"
+                        data-room="2021"
+                        data-name="Forbes 2021"
+                        points="
+                            260,814
+                            260,850
+                            265,850
+                            285,836
+                            282,814
+                        "
+                    />
+
+                    <!-- FORBES 2017 -->
+                    <polygon
+                        class="room"
+                        data-room="2017"
+                        data-name="Forbes 2017"
+                        points="
+                            230,917
+                            230,876
+                            245,876
+                            245,917
+                        "
+                    />
+
+                    <!-- FORBES 2016 -->
+                    <polygon
+                        class="room"
+                        data-room="2016"
+                        data-name="Forbes 2016"
+                        points="
+                            213,917
+                            213,876
+                            228,876
+                            228,917
+                        "
+                    />
+
+                    <!-- FORBES 2015 -->
+                    <polygon
+                        class="room"
+                        data-room="2015"
+                        data-name="Forbes 2015"
+                        points="
+                            150,752
+                            150,874
+                            196,874
+                            196,752
+                        "
+                    />
+
+                    <!-- FORBES 2013 -->
+                    <polygon
+                        class="room"
+                        data-room="2013"
+                        data-name="Forbes 2013"
+                        points="
+                            150,749
+                            150,720
+                            196,720
+                            196,749
+                        "
+                    />
+
+                    <!-- FORBES 2009 -->
+                    <polygon
+                        class="room"
+                        data-room="2009"
+                        data-name="Forbes 2009"
+                        points="
+                            150,593
+                            196,593
+                            196,719
+                            150,719
+                        "
+                    />
+
+                    <!-- FORBES 2007 -->
+                    <polygon
+                        class="room"
+                        data-room="2007"
+                        data-name="Forbes 2007"
+                        points="
+                            150,591
+                            196,591
+                            196,563
+                            150,563                         
+                        "
+                    />
+
+                    <!-- FORBES 2002 -->
+                    <polygon
+                        class="room"
+                        data-room="2002"
+                        data-name="Forbes 2002"
+                        points="
+                            150,561
+                            196,561
+                            196,438
+                            150,438                        
+                        "
+                    />
+
+                    <!-- FORBES 2027 -->
+                    <polygon
+                        class="room"
+                        data-room="2027"
+                        data-name="Forbes 2027"
+                        points="
+                            248,624
+                            261,624
+                            261,668
+                            248,668
+                        "
+                    />
+
+                    <!-- FORBES 2026 -->
+                    <polygon
+                        class="room"
+                        data-room="2026"
+                        data-name="Forbes 2026"
+                        points="
+                            232,624
+                            232,668
+                            246,668
+                            246,624
+                        "
+                    />
+
+                    <!-- FORBES 2014 -->
+                    <polygon
+                        class="room"
+                        data-room="2014"
+                        data-name="Forbes 2014"
+                        points="
+                            214,787
+                            262,787
+                            262,733
+                            214,733
+                        "
+                    />
+
+                    <!-- FORBES 2012 -->
+                    <polygon
+                        class="room"
+                        data-room="2012"
+                        data-name="Forbes 2012"
+                        points="
+                            214,728
+                            262,728
+                            262,688
+                            214,688
+                        "
+                    />
+
+                    <!-- FORBES 2001 -->
+                    <polygon
+                        class="room"
+                        data-room="2001"
+                        data-name="Forbes 2001"
+                        points="
+                            215,398
+                            234,398
+                            234,428
+                            215,428
+                        "
+                    />
+
+                    <!-- FORBES 2003 -->
+                    <polygon
+                        class="room"
+                        data-room="2003"
+                        data-name="Forbes 2003"
+                        points="
+                            215,432
+                            234,432
+                            234,462
+                            215,462
+                        "
+                    />
+
+                    <!-- FORBES 2004 -->
+                    <polygon
+                        class="room"
+                        data-room="2004"
+                        data-name="Forbes 2004"
+                        points="
+                            215,463
+                            234,463
+                            234,493
+                            215,493
+                        "
+                    />
+
+                    <!-- FORBES 2005 -->
+                    <polygon
+                        class="room"
+                        data-room="2005"
+                        data-name="Forbes 2005"
+                        points="
+                            215,497
+                            234,497
+                            234,525
+                            215,525
+                        "
+                    />
+
+                    <!-- FORBES 2006 -->
+                    <polygon
+                        class="room"
+                        data-room="2006"
+                        data-name="Forbes 2006"
+                        points="
+                            215,528
+                            234,528
+                            234,559
+                            215,559
+                        "
+                    />
+
+                    <!-- FORBES 2008 -->
+                    <polygon
+                        class="room"
+                        data-room="2008"
+                        data-name="Forbes 2008"
+                        points="
+                            215,560
+                            234,560
+                            234,589
+                            215,589
+                        "
+                    />
+                    
                 </svg>
             </div>
 
             <!-- FLOOR 3 -->
             <div class="floor" id="floor-3">
-                <img src="Floors/LUTR_3.png" class="floorplan-image">
+                <img src="Floors/FORBES_3.jpg" class="floorplan-image">
 
                 <svg 
                     class="room-overlay"
                     viewBox="0 0 1000 1000"
                     preserveAspectRatio="none"
                 >
-                    <!-- LUTR 301 -->
+
+                    <!-- FORBES 3002 -->
                     <polygon
                         class="room"
-                        data-room="301"
-                        data-name="LUTR 301"
+                        data-room="3002"
+                        data-name="Forbes 3002"
                         points="
-                            12,54
-                            36,54
-                            36,42
-                            99,42
-                            99,191
-                            83,191
-                            72,205
-                            12,205
+                            82,275
+                            135,275
+                            135,395
+                            82,395
+                        "
+                    />
+
+                    <!-- FORBES 3007 -->
+                    <polygon
+                        class="room"
+                        data-room="3007"
+                        data-name="Forbes 3007"
+                        points="
+                            82,398
+                            135,398
+                            135,426
+                            82,426
+                        "
+                    />
+
+                    <!-- FORBES 3009 -->
+                    <polygon
+                        class="room"
+                        data-room="3009"
+                        data-name="Forbes 3009"
+                        points="
+                            82,428
+                            135,428
+                            135,553
+                            82,553
+                        "
+                    />
+
+                    <!-- FORBES 3013 -->
+                    <polygon
+                        class="room"
+                        data-room="3013"
+                        data-name="Forbes 3013"
+                        points="
+                            82,556
+                            135,556
+                            135,586
+                            82,586
+                        "
+                    />
+
+                    <!-- FORBES 3015 -->
+                    <polygon
+                        class="room"
+                        data-room="3015"
+                        data-name="Forbes 3015"
+                        points="
+                            82,587
+                            135,587
+                            135,709
+                            82,709
+                        "
+                    />
+
+                    <!-- FORBES 3012 -->
+                    <polygon
+                        class="room"
+                        data-room="3012"
+                        data-name="Forbes 3012"
+                        points="
+                            156,552
+                            212,552
+                            212,462
+                            156,462
+                        "
+                    />
+
+                    <!-- FORBES 3014 -->
+                    <polygon
+                        class="room"
+                        data-room="3014"
+                        data-name="Forbes 3014"
+                        points="
+                            156,554
+                            212,554
+                            212,619
+                            156,619
+                        "
+                    />
+
+                    <!-- FORBES 3001 -->
+                    <polygon
+                        class="room"
+                        data-room="3001"
+                        data-name="Forbes 3001"
+                        points="
+                            156,237
+                            179,237
+                            179,267
+                            156,267
+                        "
+                    />
+
+                    <!-- FORBES 3003 -->
+                    <polygon
+                        class="room"
+                        data-room="3003"
+                        data-name="Forbes 3003"
+                        points="
+                            156,270
+                            179,270
+                            179,300
+                            156,300
+                        "
+                    />
+
+                    <!-- FORBES 3004 -->
+                    <polygon
+                        class="room"
+                        data-room="3004"
+                        data-name="Forbes 3004"
+                        points="
+                            156,301
+                            179,301
+                            179,330
+                            156,330
+                        "
+                    />
+
+                    <!-- FORBES 3005 -->
+                    <polygon
+                        class="room"
+                        data-room="3005"
+                        data-name="Forbes 3005"
+                        points="
+                            156,331
+                            179,331
+                            179,362
+                            156,362
+                        "
+                    />
+
+                    <!-- FORBES 3006 -->
+                    <polygon
+                        class="room"
+                        data-room="3006"
+                        data-name="Forbes 3006"
+                        points="
+                            156,365
+                            179,365
+                            179,395
+                            156,395
+                        "
+                    />
+
+                    <!-- FORBES 3008 -->
+                    <polygon
+                        class="room"
+                        data-room="3008"
+                        data-name="Forbes 3008"
+                        points="
+                            156,398
+                            179,398
+                            179,427
+                            156,427
+                        "
+                    />
+
+                    <!-- FORBES 3016 -->
+                    <polygon
+                        class="room"
+                        data-room="3016"
+                        data-name="Forbes 3016"
+                        points="
+                            155,706
+                            172,706
+                            172,747
+                            155,747
+                        "
+                    />
+
+                    <!-- FORBES 3017 -->
+                    <polygon
+                        class="room"
+                        data-room="3017"
+                        data-name="Forbes 3017"
+                        points="
+                            174,706
+                            174,747
+                            190,747
+                            190,706
+                        "
+                    />
+
+                    <!-- FORBES 3026 -->
+                    <polygon
+                        class="room"
+                        data-room="3026"
+                        data-name="Forbes 3026"
+                        points="
+                            213,492
+                            238,492
+                            238,519
+                            213,519
+                        "
+                    />
+
+                    <!-- FORBES 3028 -->
+                    <polygon
+                        class="room"
+                        data-room="3028"
+                        data-name="Forbes 3028"
+                        points="
+                            212,428
+                            230,428
+                            230,492
+                            212,492
+                        "
+                    />
+
+                    <!-- FORBES 3029 -->
+                    <polygon
+                        class="room"
+                        data-room="3029"
+                        data-name="Forbes 3029"
+                        points="
+                            230,430
+                            230,472
+                            248,472
+                            248,430
+                        "
+                    />
+
+                    <!-- FORBES 3030 -->
+                    <polygon
+                        class="room"
+                        data-room="3030"
+                        data-name="Forbes 3030"
+                        points="
+                            266,430
+                            266,472
+                            249,472
+                            249,430
+                        "
+                    />
+
+                    <!-- FORBES 3031 -->
+                    <polygon
+                        class="room"
+                        data-room="3031"
+                        data-name="Forbes 3031"
+                        points="
+                            267,430
+                            267,472
+                            284,472
+                            284,430
+                        "
+                    />
+
+                    <!-- FORBES 3032 -->
+                    <polygon
+                        class="room"
+                        data-room="3032"
+                        data-name="Forbes 3032"
+                        points="
+                            285,430
+                            285,472
+                            303,472
+                            303,430
+                        "
+                    />
+
+                    <!-- FORBES 3033 -->
+                    <polygon
+                        class="room"
+                        data-room="3033"
+                        data-name="Forbes 3033"
+                        points="
+                            321,430
+                            304,430
+                            304,489
+                            321,489
+                        "
+                    />
+
+                    <!-- FORBES 3025 -->
+                    <polygon
+                        class="room"
+                        data-room="3025"
+                        data-name="Forbes 3025"
+                        points="
+                            249,518
+                            249,553
+                            283,553
+                            283,518
+                        "
+                    />
+
+                    <!-- FORBES 3023 -->
+                    <polygon
+                        class="room"
+                        data-room="3023"
+                        data-name="Forbes 3023"
+                        points="
+                            249,556
+                            249,615
+                            283,615
+                            283,556
+                        "
+                    />
+
+                    <!-- FORBES 3041 -->
+                    <polygon
+                        class="room"
+                        data-room="3041"
+                        data-name="Forbes 3041"
+                        points="
+                            295,615
+                            295,493
+                            321,493
+                            321,615
+                        "
+                    />
+
+                    <!-- FORBES 3021 -->
+                    <polygon
+                        class="room"
+                        data-room="3021"
+                        data-name="Forbes 3021"
+                        points="
+                            210,646
+                            210,683
+                            238,670
+                            235,647
+                        "
+                    />
+
+                    <!-- FORBES 3022 -->
+                    <polygon
+                        class="room"
+                        data-room="3022"
+                        data-name="Forbes 3022"
+                        points="
+                            209,686
+                            240,674
+                            246,710
+                            234,721
+                            224,731
+                            209,705
+                        "
+                    />
+
+                    <!-- FORBES 3022B -->
+                    <polygon
+                        class="room"
+                        data-room="3022B"
+                        data-name="Forbes 3022B"
+                        points="
+                            191,707
+                            208,707
+                            223,733
+                            215,746
+                            191,745
+                        "
+                    />
+
+                    <!-- FORBES 3035G -->
+                    <polygon
+                        class="room"
+                        data-room="3035G"
+                        data-name="Forbes 3035G"
+                        points="
+                            211,755
+                            239,756
+                            239,777
+                            235,787
+                            235,801
+                            211,801
+                        "
+                    />
+
+                    <!-- FORBES 3035E -->
+                    <polygon
+                        class="room"
+                        data-room="3035E"
+                        data-name="Forbes 3035E"
+                        points="
+                            253,740
+                            249,712
+                            266,709
+                            284,713
+                            279,740
+
+                        "
+                    />
+
+                    <!-- FORBES 3035F -->
+                    <polygon
+                        class="room"
+                        data-room="3035F"
+                        data-name="Forbes 3035F"
+                        points="
+                            238,753
+                            216,751
+                            223,739
+                            235,724
+                            246,713
+                            250,738
+                        "
+                    />
+
+                    <!-- FORBES 3035D -->
+                    <polygon
+                        class="room"
+                        data-room="3035D"
+                        data-name="Forbes 3035D"
+                        points="
+                            292,771
+                            298,787
+                            298,797
+                            321,798
+                            321,756
+                            294,755
+                        "
+                    />
+
+                    <!-- FORBES 3035 -->
+                    <polygon
+                        class="room"
+                        data-room="3035"
+                        data-name="Forbes 3035"
+                        points="
+                            294,667
+                            282,739
+                            288,744
+                            292,739
+                            298,725
+                            320,725
+                            320,713
+                            314,714
+                            314,668
+                        "
+                    />
+
+                    <!-- FORBES 3035 -->
+                    <polygon
+                        class="room"
+                        data-room="3035B"
+                        data-name="Forbes 3035B"
+                        points="
+                            321,712
+                            339,712
+                            339,745
+                            321,745
+                        "
+                    />
+
+                    <!-- FORBES 3035C -->
+                    <polygon
+                        class="room"
+                        data-room="3035C"
+                        data-name="Forbes 3035C"
+                        points="
+                            292,741
+                            299,724
+                            320,726
+                            320,754
+                            294,754
+                        "
+                    />
+
+                    <!-- FORBES 3036 -->
+                    <polygon
+                        class="room"
+                        data-room="3036"
+                        data-name="Forbes 3036"
+                        points="
+                            318,646
+                            338,646
+                            338,709
+                            315,709
+                            315,668
+                            318,668
+                        "
+                    />
+
+                    <!-- FORBES 3041 -->
+                    <polygon
+                        class="room"
+                        data-room="3041"
+                        data-name="Forbes 3041"
+                        points="
+                            326,553
+                            386,553
+                            386,614
+                            326,614
+                        "
+                    />
+
+                    <!-- FORBES 3040 -->
+                    <polygon
+                        class="room"
+                        data-room="3040"
+                        data-name="Forbes 3040"
+                        points="
+                            358,655
+                            358,745
+                            430,745
+                            430,655
+                        "
+                    />
+
+                    <!-- FORBES 3042 -->
+                    <polygon
+                        class="room"
+                        data-room="3042"
+                        data-name="Forbes 3042"
+                        points="
+                            388,553
+                            441,553
+                            441,613
+                            388,613
+                        "
+                    />
+
+                    <!-- FORBES 3045 -->
+                    <polygon
+                        class="room"
+                        data-room="3045"
+                        data-name="Forbes 3045"
+                        points="
+                            443,553
+                            450,553
+                            450,561
+                            495,561
+                            495,615
+                            443,615
+                        "
+                    />
+
+                    <!-- FORBES 3044 -->
+                    <polygon
+                        class="room"
+                        data-room="3044"
+                        data-name="Forbes 3044"
+                        points="
+                            456,651
+                            494,651
+                            494,728
+                            456,728
+                        "
+                    />
+
+                    <!-- FORBES 3049 -->
+                    <polygon
+                        class="room"
+                        data-room="3049"
+                        data-name="Forbes 3049"
+                        points="
+                            520,555
+                            572,555
+                            572,614
+                            520,614
+                        "
+                    />
+
+                    <!-- FORBES 3051 -->
+                    <polygon
+                        class="room"
+                        data-room="3051"
+                        data-name="Forbes 3051"
+                        points="
+                            575,501
+                            575,616
+                            615,616
+                            615,501
+                        "
+                    />
+
+                    <!-- FORBES 3048 -->
+                    <polygon
+                        class="room"
+                        data-room="3048"
+                        data-name="Forbes 3048"
+                        points="
+                            519,647
+                            590,647
+                            590,746
+                            519,746
+                        "
+                    />
+
+                    <!-- FORBES 3052 -->
+                    <polygon
+                        class="room"
+                        data-room="3052"
+                        data-name="Forbes 3052"
+                        points="
+                            611,647
+                            699,647
+                            699,746
+                            611,746
+                        "
+                    />
+
+                    <!-- FORBES 3053 -->
+                    <polygon
+                        class="room"
+                        data-room="3053"
+                        data-name="Forbes 3053"
+                        points="
+                            670,553
+                            722,553
+                            722,615
+                            670,615
                         "
                     />
 

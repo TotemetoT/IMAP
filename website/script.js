@@ -863,7 +863,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroVideo = document.getElementById("hero-video");
     
     if (heroVideo) {
-        heroVideo.playbackRate = 1; 
+        heroVideo.playbackRate = 0.5; 
     }
 });
 
