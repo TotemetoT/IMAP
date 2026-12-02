@@ -10,15 +10,43 @@
             <option value="instructor">Instructor</option>
             <option value="department">Department</option>
             <option value="college">College</option>
-            <option value="office">Professor Office Number</option>
             <option value="location">Building / location</option>
-            <option value="room">Room ID</option>
             <option value="time">Class time</option>
         </select>
 
         <div id="query-field">
             <label for="filter-query" id="query-label">Course code:</label>
-            <input type="search" id="filter-query" name="query" placeholder="e.g., CPSC 150">
+            <input type="search" id="filter-query" name="query" placeholder="e.g., CPSC 150" autocomplete="off">
+
+            <datalist id="department-options">
+                <option value="Accounting and Finance"></option>
+                <option value="Assessment and Accreditation"></option>
+                <option value="Biology, Chemistry and Environmental Science"></option>
+                <option value="Communication Studies"></option>
+                <option value="Economics"></option>
+                <option value="English"></option>
+                <option value="Fine Art and Art History"></option>
+                <option value="Graduate Studies"></option>
+                <option value="History"></option>
+                <option value="Leadership and American Studies"></option>
+                <option value="Management and Marketing"></option>
+                <option value="Mathematics"></option>
+                <option value="Modern and Classical Languages and Literatures"></option>
+                <option value="Music, Theatre and Dance"></option>
+                <option value="Philosophy and Religion"></option>
+                <option value="Political Science"></option>
+                <option value="Psychology"></option>
+                <option value="School of Engineering and Computing"></option>
+                <option value="Sociology, Social Work and Anthropology"></option>
+            </datalist>
+
+            <datalist id="college-options">
+                <option value="College of Arts and Humanities"></option>
+                <option value="College of Natural and Behavioral Sciences"></option>
+                <option value="College of Social Sciences"></option>
+                <option value="LUTR School of Business"></option>
+                <option value="Office of the Provost"></option>
+            </datalist>
         </div>
 
         <div id="time-options" hidden>

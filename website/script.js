@@ -671,6 +671,7 @@ function setupSearchHandlers() {
     const filterTypeSelect = document.getElementById("filter-type");
     const queryField = document.getElementById("query-field");
     const queryLabel = document.getElementById("query-label");
+    const filterQueryInput = document.getElementById("filter-query");
     const timeOptions = document.getElementById("time-options");
     const searchForm = document.getElementById("course-search-form");
     const searchResults = document.getElementById("search-results");
@@ -695,9 +696,15 @@ function setupSearchHandlers() {
     if (filterTypeSelect) {
         filterTypeSelect.addEventListener("change", () => {
             const val = filterTypeSelect.value;
+
+            if (filterQueryInput) {
+                filterQueryInput.value = "";
+            }
+
             if (val === "time") {
                 queryField.hidden = true;
                 timeOptions.hidden = false;
+                if (filterQueryInput) filterQueryInput.removeAttribute("list");
             } else {
                 queryField.hidden = false;
                 timeOptions.hidden = true;
@@ -708,11 +715,31 @@ function setupSearchHandlers() {
                     instructor: "Instructor name:",
                     department: "Department name:",
                     college: "College name:",
-                    office: "Office room (e.g., LUTR 121):",
-                    location: "Building / location:",
-                    room: "Room ID:"
+                    location: "Building / location:"
                 };
+
+                const placeholders = {
+                    course: "e.g., CPSC 150",
+                    crn: "e.g., 8347",
+                    instructor: "e.g., Abhishek Phadke",
+                    department: "Select or type a department...",
+                    college: "Select or type a college...",
+                    location: "e.g., LUTR 121 or FORBES 3001"
+                };
+
                 queryLabel.textContent = labels[val] || "Search query:";
+
+                if (filterQueryInput) {
+                    filterQueryInput.placeholder = placeholders[val] || "";
+
+                    if (val === "department") {
+                        filterQueryInput.setAttribute("list", "department-options");
+                    } else if (val === "college") {
+                        filterQueryInput.setAttribute("list", "college-options");
+                    } else {
+                        filterQueryInput.removeAttribute("list");
+                    }
+                }
             }
         });
     }
@@ -729,35 +756,66 @@ function setupSearchHandlers() {
         e.preventDefault();
 
         const filterType = filterTypeSelect.value;
-        const queryVal = document.getElementById("filter-query").value.trim();
+        const queryVal = filterQueryInput.value.trim();
         const dayVal = document.getElementById("filter-day").value;
         const timeVal = document.getElementById("filter-time").value.trim();
 
-        if (filterType === "office" && /^[A-Za-z]?\d{3,5}(?:-[A-Za-z0-9]+|[A-Za-z])?$/.test(queryVal)) {
-            searchResults.textContent = "missing building name, use the following format (LUTR 121)";
+        // Require building name when a bare room number is entered in Building / location
+        if (filterType === "location" && /^[A-Za-z]?\d{3,5}(?:-[A-Za-z0-9]+|[A-Za-z])?$/.test(queryVal)) {
+            searchResults.textContent = "Missing building name — please use the format LUTR 121 or FORBES 3001.";
             return;
         }
 
         searchResults.textContent = "Searching...";
 
         try {
-            const url = new URL(`${RENDER_API_URL}/api/search`);
-            url.searchParams.append("type", filterType);
-            url.searchParams.append("query", queryVal);
-            url.searchParams.append("day", dayVal);
-            url.searchParams.append("time", timeVal);
+            let results = [];
 
-            const res = await fetch(url.toString());
-            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+            if (filterType === "location") {
+                const normalizedQuery = queryVal.replace(/\s+/g, " ").toUpperCase();
+                const hasRoomNumber = /^[A-Z]+\s+[A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?$/.test(normalizedQuery);
 
-            const data = await res.json();
+                const locationUrl = new URL(`${RENDER_API_URL}/api/search`);
+                locationUrl.searchParams.append("type", "location");
+                locationUrl.searchParams.append("query", normalizedQuery);
 
-            if (data.error) {
-                searchResults.textContent = data.error;
-                return;
+                const requests = [fetch(locationUrl.toString())];
+
+                // Also query faculty offices when a specific "<BUILDING> <ROOM>" is entered
+                if (hasRoomNumber) {
+                    const officeUrl = new URL(`${RENDER_API_URL}/api/search`);
+                    officeUrl.searchParams.append("type", "office");
+                    officeUrl.searchParams.append("query", normalizedQuery);
+                    requests.push(fetch(officeUrl.toString()));
+                }
+
+                const responses = await Promise.all(requests);
+                for (const res of responses) {
+                    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                    const data = await res.json();
+                    if (data.results && data.results.length > 0) {
+                        results = results.concat(data.results);
+                    }
+                }
+            } else {
+                const url = new URL(`${RENDER_API_URL}/api/search`);
+                url.searchParams.append("type", filterType);
+                url.searchParams.append("query", queryVal);
+                url.searchParams.append("day", dayVal);
+                url.searchParams.append("time", timeVal);
+
+                const res = await fetch(url.toString());
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+                const data = await res.json();
+
+                if (data.error) {
+                    searchResults.textContent = data.error;
+                    return;
+                }
+
+                results = data.results || [];
             }
-
-            const results = data.results;
 
             if (!results || results.length === 0) {
                 searchResults.textContent = "No results found matching your criteria.";
