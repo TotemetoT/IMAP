@@ -773,30 +773,26 @@ function setupSearchHandlers() {
 
             if (filterType === "location") {
                 const normalizedQuery = queryVal.replace(/\s+/g, " ").toUpperCase();
-                const hasRoomNumber = /^[A-Z]+\s+[A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?$/.test(normalizedQuery);
+                const isValidBuildingRoom = /^[A-Z]{3,6}\s+[A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?$/.test(normalizedQuery);
+
+                if (!isValidBuildingRoom) {
+                    searchResults.textContent = "No results found matching your criteria.";
+                    return;
+                }
 
                 const locationUrl = new URL(`${RENDER_API_URL}/api/search`);
                 locationUrl.searchParams.append("type", "location");
                 locationUrl.searchParams.append("query", normalizedQuery);
 
-                const requests = [fetch(locationUrl.toString())];
+                const res = await fetch(locationUrl.toString());
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
-                // Also query faculty offices when a specific "<BUILDING> <ROOM>" is entered
-                if (hasRoomNumber) {
-                    const officeUrl = new URL(`${RENDER_API_URL}/api/search`);
-                    officeUrl.searchParams.append("type", "office");
-                    officeUrl.searchParams.append("query", normalizedQuery);
-                    requests.push(fetch(officeUrl.toString()));
+                const data = await res.json();
+                if (data.error) {
+                    searchResults.textContent = data.error;
+                    return;
                 }
-
-                const responses = await Promise.all(requests);
-                for (const res of responses) {
-                    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-                    const data = await res.json();
-                    if (data.results && data.results.length > 0) {
-                        results = results.concat(data.results);
-                    }
-                }
+                results = data.results || [];
             } else {
                 const url = new URL(`${RENDER_API_URL}/api/search`);
                 url.searchParams.append("type", filterType);
