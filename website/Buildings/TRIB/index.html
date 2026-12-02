@@ -8,230 +8,6 @@
     <link rel="stylesheet" href="../../style.css">
     <script src="../../script.js"></script>
 
-    <!-- <script>alert("Please Note:\n\nSome rooms may be labeled differently then they appear");</script> -->
-
-    <style>
-        
-
-        /*
-         * Main layout
-         *
-         * Information = roughly 20vw
-         * Floorplan   = roughly 80vw
-         */
-        .main-layout {
-            display: flex;
-            align-items: flex-start;
-            /* gap: 20px; */
-            width: 100%;
-        }
-
-        /*
-         * Information panel
-         */
-        .room-info {
-            width: 20vw;
-            min-width: 220px;
-
-            padding: 20px;
-
-            background: white;
-            border-radius: 8px;
-
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-
-            position: sticky;
-            top: 20px;
-        }
-
-        .room-info h2 {
-            margin: 0 0 10px;
-        }
-
-        .room-info p {
-            margin: 0;
-            color: #666;
-            line-height: 1.5;
-
-            overflow-y: scroll;
-        }
-
-        /*
-         * Floorplan area
-         */
-        .floorplan-container {
-            position: relative;
-            width: 80vw;
-            height: 95vh;
-            max-width: calc(80vw - 20px);
-            max-height: calc(95vh - 20px);
-        }
-
-        /*
-         * Actual floorplan image
-         */
-        .floorplan-image {
-            display: block;
-
-            width: 80vw;
-            height: 95vh;
-            aspect-ratio: 1/1;
-            padding-right: 10vw;
-
-            /*
-             * Keeps the image square.
-             *
-             * Change this to "contain" if your source image
-             * isn't actually square and you don't want it cropped.
-             */
-        }
-
-        /*
-         * SVG sits exactly on top of the floorplan.
-         */
-        .room-overlay {
-            position: absolute;
-
-            top: 0;
-            left: 0;
-
-            width: 80vw;
-            height: 95vh;
-        }
-
-        /*
-         * Individual rooms
-         */
-        .room {
-            fill: rgba(0, 120, 255, 0.20);
-            stroke: rgba(0, 120, 255, 0.8);
-            stroke-width: 2;
-
-            cursor: pointer;
-
-            transition:
-                fill 0.15s ease,
-                stroke 0.15s ease;
-        }
-
-        .room:hover {
-            fill: rgba(0, 120, 255, 0.45);
-            stroke: #0066cc;
-        }
-
-        .room.selected {
-            fill: rgba(255, 170, 0, 0.50);
-            stroke: #ff9900;
-            stroke-width: 3;
-        }
-
-        /* TABLET / PHONE */
-        @media (max-width: 700px) {
-
-            body {
-                padding: 10px;
-                overflow-y: auto;
-            }
-
-            .main-layout {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                width: 100%;
-            }
-
-            /* Floor buttons come first */
-            .floor-buttons {
-                order: 1;
-                display: flex;
-                width: 100%;
-                justify-content: center;
-                gap: 5px;
-            }
-
-            /* Map comes second */
-            .floorplan-container {
-                order: 2;
-
-                width: 100%;
-                max-width: 100%;
-                height: auto;
-
-                aspect-ratio: 1 / 1;
-            }
-
-            /* Information comes last */
-            .room-info {
-                order: 3;
-
-                width: 100%;
-                min-width: 0;
-
-                position: static;
-
-                padding: 15px;
-            }
-
-            /* Make the floor buttons horizontal on phones */
-            .floor_button {
-                height: 45px;
-                width: auto;
-                flex: 1;
-
-                writing-mode: horizontal-tb;
-                text-orientation: initial;
-            }
-
-            /* Make the floorplan fit the phone width */
-            .floorplan-image {
-                width: 100%;
-                height: auto;
-                padding-right: 0;
-            }
-
-            .room-overlay {
-                width: 100%;
-                height: 100%;
-            }
-        }
-        
-        .floor {
-            display: none;
-        }
-
-        .floor.active {
-            display: block;
-        }
-
-        .floor_button {
-            height: 30vh;
-            width: 2vw;
-            padding: 0;
-            writing-mode: vertical-lr;
-            text-orientation: upright;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Delete this later */
-        #mouse-coordinates {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            z-index: 9999;
-            background: #003366;
-            color: white;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 16px;
-            font-weight: bold;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-            pointer-events: none;
-        }
-
-
     </style>
 </head>
 
@@ -244,13 +20,6 @@
         <!--
             INFORMATION PANEL
         -->
-        <!-- Delete This Later -->
-        <div id="mouse-coordinates">
-            X: <span id="mouse-x">---</span>
-            &nbsp;|&nbsp;
-            Y: <span id="mouse-y">---</span>
-        </div>
-
         
         <div class="room-info" id="information-panel">
             <!-- Original room-information view -->
@@ -276,7 +45,7 @@
         <div class="floorplan-container">
 
             <!-- FLOOR 1 -->
-            <div class="floor" id="floor-1">
+            <div class="active floor" id="floor-1">
                 <img src="Floors/TRIB_1.png" class="floorplan-image">
                 <svg
                     class="room-overlay"
@@ -450,7 +219,7 @@
             </div>
 
             <!-- FLOOR 2 -->
-            <div class="active floor" id="floor-2">
+            <div class="floor" id="floor-2">
                 <img src="Floors/TRIB_2.png" class="floorplan-image">
 
                 <svg 
@@ -877,72 +646,269 @@
                     />
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                    <!-- TRIB 2328 -->
+                    <polygon
+                        class="room"
+                        data-room="2328"
+                        data-name="TRIB 2328"
+                        points="
+                            829,140
+                            858,140
+                            858,180
+                            829,180
+                        "
+                    />
+
+                    <!-- TRIB 2329 -->
+                    <polygon
+                        class="room"
+                        data-room="2329"
+                        data-name="TRIB 2329"
+                        points="
+                            829,183
+                            858,183
+                            858,228
+                            829,228
+                        "
+                    />
+
+                    <!-- TRIB 2330 -->
+                    <polygon
+                        class="room"
+                        data-room="2330"
+                        data-name="TRIB 2330"
+                        points="
+                            829,231
+                            858,231
+                            858,271
+                            829,271
+                        "
+                    />
+
+                    <!-- TRIB 2342 -->
+                    <polygon
+                        class="room"
+                        data-room="2342"
+                        data-name="TRIB 2342"
+                        points="
+                            829,703
+                            858,703
+                            858,745
+                            829,745
+                        "
+                    />
+
+                    <!-- TRIB 2341 -->
+                    <polygon
+                        class="room"
+                        data-room="2341"
+                        data-name="TRIB 2341"
+                        points="
+                            829,748
+                            858,748
+                            858,794
+                            829,794
+                        "
+                    />
+
+                    <!-- TRIB 2340 -->
+                    <polygon
+                        class="room"
+                        data-room="2340"
+                        data-name="TRIB 2340"
+                        points="
+                            829,796
+                            858,796
+                            858,839
+                            829,839
+                        "
+                    />
+
+                    <!-- TRIB 2339 -->
+                    <polygon
+                        class="room"
+                        data-room="2339"
+                        data-name="TRIB 2339"
+                        points="
+                            816,840
+                            816,923
+                            840,923
+                            840,840
+                        "
+                    />
+
+                    <!-- TRIB 2338 -->
+                    <polygon
+                        class="room"
+                        data-room="2338"
+                        data-name="TRIB 2338"
+                        points="
+                            815,840
+                            794,840
+                            794,923
+                            815,923
+                        "
+                    />
+
+                    <!-- TRIB 2337 -->
+                    <polygon
+                        class="room"
+                        data-room="2337"
+                        data-name="TRIB 2337"
+                        points="
+                            793,840
+                            793,923
+                            774,923
+                            774,840
+                        "
+                    />
+
+                    <!-- TRIB 2336 -->
+                    <polygon
+                        class="room"
+                        data-room="2336"
+                        data-name="TRIB 2336"
+                        points="
+                            689,873
+                            710,873
+                            710,923
+                            689,923
+                        "
+                    />
+
+                    <!-- TRIB 2335 -->
+                    <polygon
+                        class="room"
+                        data-room="2335"
+                        data-name="TRIB 2335"
+                        points="
+                            645,844
+                            645,923
+                            687,923
+                            687,844
+                        "
+                    />
+
+                    <!-- TRIB 2317H -->
+                    <polygon
+                        class="room"
+                        data-room="2317H"
+                        data-name="TRIB 2317H"
+                        points="
+                            636,655
+                            646,655
+                            646,677
+                            657,677
+                            657,713
+                            636,713
+                        "
+                    />
+
+                    <!-- TRIB 2317G -->
+                    <polygon
+                        class="room"
+                        data-room="2317G"
+                        data-name="TRIB 2317G"
+                        points="
+                            636,716
+                            660,716
+                            660,753
+                            636,753
+                        "
+                    />
+
+                    <!-- TRIB 2317F -->
+                    <polygon
+                        class="room"
+                        data-room="2317F"
+                        data-name="TRIB 2317F"
+                        points="
+                            636,759
+                            660,759
+                            660,797
+                            636,797
+                        "
+                    />
+
+                    <!-- TRIB 2311 -->
+                    <polygon
+                        class="room"
+                        data-room="2311"
+                        data-name="TRIB 2311"
+                        points="
+                            501,374
+                            501,454
+                            506,467
+                            547,468
+                            553,456
+                            553,374
+                        "
+                    />
+
+                    <!-- TRIB 2312 -->
+                    <polygon
+                        class="room"
+                        data-room="2312"
+                        data-name="TRIB 2312"
+                        points="
+                            581,367
+                            628,367
+                            628,412
+                            581,412
+                        "
+                    />
+
+                    <!-- TRIB 2321 -->
+                    <polygon
+                        class="room"
+                        data-room="2321"
+                        data-name="TRIB 2321"
+                        points="
+                            677,273
+                            677,321
+                            696,321
+                            696,273
+                        "
+                    />
+
+                    <!-- TRIB 2320 -->
+                    <polygon
+                        class="room"
+                        data-room="2320"
+                        data-name="TRIB 2320"
+                        points="
+                            677,335
+                            696,335
+                            696,372
+                            677,372
+                        "
+                    />
+
+                    <!-- TRIB 2331 -->
+                    <polygon
+                        class="room"
+                        data-room="2331"
+                        data-name="TRIB 2331"
+                        points="
+                            677,613
+                            698,613
+                            698,642
+                            677,642
+                        "
+                    />
+
+                    <!-- TRIB 2332 -->
+                    <polygon
+                        class="room"
+                        data-room="2332"
+                        data-name="TRIB 2332"
+                        points="
+                            677,655
+                            698,655
+                            698,686
+                            677,686
+                        "
+                    />
 
                 </svg>
             </div>
@@ -956,22 +922,63 @@
                     viewBox="0 0 1000 1000"
                     preserveAspectRatio="none"
                 >
-                    <!-- LUTR 301 -->
+
+                    <!-- TRIB 3002 -->
                     <polygon
                         class="room"
-                        data-room="301"
-                        data-name="LUTR 301"
+                        data-room="3002"
+                        data-name="TRIB 3002"
                         points="
-                            12,54
-                            36,54
-                            36,42
-                            99,42
-                            99,191
-                            83,191
-                            72,205
-                            12,205
+                            43,77
+                            43,205
+                            114,205
+                            114,77
                         "
                     />
+
+                    <!-- TRIB 3003 -->
+                    <polygon
+                        class="room"
+                        data-room="3003"
+                        data-name="TRIB 3003"
+                        points="
+                            116,77
+                            116,205
+                            187,205
+                            187,77
+                        "
+                    />
+
+                    <!-- TRIB 3011 -->
+                    <polygon
+                        class="room"
+                        data-room="3011"
+                        data-name="TRIB 3011"
+                        points="
+                            666,67
+                            666,190
+                            737,190
+                            737,67
+                        "
+                    />
+
+                    <!-- TRIB 3012 -->
+                    <polygon
+                        class="room"
+                        data-room="3012"
+                        data-name="TRIB 3012"
+                        points="
+                            741,64
+                            741,191
+                            810,191
+                            810,64
+                        "
+                    />
+
+
+
+
+
 
                 </svg>
             </div>
