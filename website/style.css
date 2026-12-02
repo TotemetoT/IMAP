@@ -371,6 +371,21 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: var(--dark-blue);
+    color: white;
+    border: 1px solid white;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.floor_button:hover {
+    background-color: var(--light-blue);
+}
+
+.floor_button.active,
+.floor_button.active:hover {
+    background-color: var(--light-blue);
 }
 
         
