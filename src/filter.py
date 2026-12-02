@@ -44,7 +44,7 @@ FIRST_NAME_VARIANTS = {
 
 def parse_building_room(location_str):
     """
-    Parses canonical '<BUILDING> <ROOM>' strings:
+    Parses canonical '<BUILDING> <ROOM>' strings (3-6 letter building codes):
       'LUTR 325'     -> ('LUTR', '325')
       'FORBES 3016'  -> ('FORBES', '3016')
       'FERG R113'    -> ('FERG', 'R113')
@@ -52,8 +52,8 @@ def parse_building_room(location_str):
     """
     if not location_str:
         return "", ""
-    clean = location_str.strip().upper()
-    match = re.match(r"^([A-Z]+)\s+([A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?)$", clean)
+    clean = re.sub(r"\s+", " ", location_str.strip().upper())
+    match = re.match(r"^([A-Z]{3,6})\s+([A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?)$", clean)
     if match:
         return match.group(1), match.group(2)
     return "", ""
@@ -245,23 +245,3 @@ def Course(C):
         if (course.course).lower() == C.lower():
             cList.append(course)
     return cList
-
-# ================================
-#       LOCATION SEARCHING
-# ================================
-
-def parse_building_room(location_str):
-    """
-    Parses canonical '<BUILDING> <ROOM>' strings (3-6 letter building codes):
-      'LUTR 325'     -> ('LUTR', '325')
-      'FORBES 3016'  -> ('FORBES', '3016')
-      'FERG R113'    -> ('FERG', 'R113')
-      'TRIB 240-1'   -> ('TRIB', '240-1')
-    """
-    if not location_str:
-        return "", ""
-    clean = re.sub(r"\s+", " ", location_str.strip().upper())
-    match = re.match(r"^([A-Z]{3,6})\s+([A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?)$", clean)
-    if match:
-        return match.group(1), match.group(2)
-    return "", ""
