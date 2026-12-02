@@ -179,6 +179,19 @@ def search_courses(
                 "time": str(getattr(course, "time", "") or ""),
                 "location": str(getattr(course, "location", "") or "")
             })
+        try:
+            for p in f.ProfessorOffice(query):
+                results.append({
+                    "result_type": "professor",
+                    "name": p.prof,
+                    "office": p.office,
+                    "email": p.email,
+                    "department": p.department,
+                    "college": p.college,
+                    "website": p.website
+                })
+        except ValueError:
+            pass
     elif type == "department":
         for p in f.ProfessorDepartment(query):
             results.append({

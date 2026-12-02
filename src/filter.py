@@ -118,7 +118,8 @@ def CRN(val):
 def Location(val, rooms=cfg.COURSES):
     clean_val = (val or "").strip()
     target_b, target_r = parse_building_room(clean_val)
-    upper_val = clean_val.upper()
+    if not target_b or not target_r:
+        return []
 
     L_dict = []
     for row in rooms:
@@ -127,11 +128,7 @@ def Location(val, rooms=cfg.COURSES):
             continue
         for loc in [x.strip() for x in raw_loc.split(";") if x.strip()]:
             loc_b, loc_r = parse_building_room(loc)
-            if target_b and target_r:
-                if loc_b == target_b and loc_r == target_r:
-                    L_dict.append(row)
-                    break
-            elif loc_b == upper_val or loc.lower().startswith(clean_val.lower()):
+            if loc_b == target_b and loc_r == target_r:
                 L_dict.append(row)
                 break
     return L_dict
@@ -248,3 +245,23 @@ def Course(C):
         if (course.course).lower() == C.lower():
             cList.append(course)
     return cList
+
+# ================================
+#       LOCATION SEARCHING
+# ================================
+
+def parse_building_room(location_str):
+    """
+    Parses canonical '<BUILDING> <ROOM>' strings (3-6 letter building codes):
+      'LUTR 325'     -> ('LUTR', '325')
+      'FORBES 3016'  -> ('FORBES', '3016')
+      'FERG R113'    -> ('FERG', 'R113')
+      'TRIB 240-1'   -> ('TRIB', '240-1')
+    """
+    if not location_str:
+        return "", ""
+    clean = re.sub(r"\s+", " ", location_str.strip().upper())
+    match = re.match(r"^([A-Z]{3,6})\s+([A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?)$", clean)
+    if match:
+        return match.group(1), match.group(2)
+    return "", ""
