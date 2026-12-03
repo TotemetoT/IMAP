@@ -646,6 +646,9 @@ function initializeRooms() {
 // ============================================================
 // FLOOR SWITCHING FUNCTIONALITY
 // ============================================================
+// ============================================================
+// FLOOR SWITCHING FUNCTIONALITY
+// ============================================================
 function showFloor(floorNumber) {
     document.querySelectorAll(".floor").forEach(floor => {
         floor.classList.remove("active");
@@ -655,6 +658,16 @@ function showFloor(floorNumber) {
     if (selectedFloor) {
         selectedFloor.classList.add("active");
     }
+
+    // Update active state on floor buttons
+    const floorButtons = document.querySelectorAll(".floor_button");
+    floorButtons.forEach((btn, index) => {
+        const onclickAttr = btn.getAttribute("onclick") || "";
+        const match = onclickAttr.match(/showFloor\(\s*['"]?(\d+)['"]?\s*\)/);
+        const btnFloor = match ? match[1] : String(index + 1);
+
+        btn.classList.toggle("active", btnFloor === String(floorNumber));
+    });
 }
 
 window.showFloor = showFloor;
@@ -927,5 +940,13 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
     initializeRooms();
     setupCoordinateTracker();
+
+    // Highlight the button matching the initially active floor (e.g., Floor 1)
+    const initialActiveFloor = document.querySelector(".floor.active");
+    if (initialActiveFloor && initialActiveFloor.id.startsWith("floor-")) {
+        const initialFloorNum = initialActiveFloor.id.replace("floor-", "");
+        showFloor(initialFloorNum);
+    }
+
     checkUrlForTargetRoom();
 });
