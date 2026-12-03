@@ -258,6 +258,18 @@ body {
     height: 95vh;
 }
 
+/* Desktop / default layout for floor buttons */
+.floor-buttons {
+    display: flex;
+    flex-direction: column; /* use 'row' if you want them side-by-side on desktop */
+    align-items: center;
+    gap: 5px;
+}
+
+/* TABLET / PHONE */
+@media (max-width: 700px) {
+    ...
+
 /*
     * Individual rooms
     */
