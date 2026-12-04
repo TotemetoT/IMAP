@@ -29,6 +29,7 @@ FIRST_NAME_VARIANTS = {
     "thomas": {"tom", "thomas"},
     "jim": {"jim", "james", "jaime"},
     "james": {"jim", "james", "jaime"},
+    "jess": {"jess", "jessica"},
     "steve": {"steve", "steven", "stephen"},
     "steven": {"steve", "steven", "stephen"},
     "stephen": {"steve", "steven", "stephen"},
@@ -43,20 +44,37 @@ FIRST_NAME_VARIANTS = {
 
 
 def parse_building_room(location_str):
-    """
-    Parses canonical '<BUILDING> <ROOM>' strings (3-6 letter building codes):
-      'LUTR 325'     -> ('LUTR', '325')
-      'FORBES 3016'  -> ('FORBES', '3016')
-      'FERG R113'    -> ('FERG', 'R113')
-      'TRIB 240-1'   -> ('TRIB', '240-1')
-    """
     if not location_str:
         return "", ""
     clean = re.sub(r"\s+", " ", location_str.strip().upper())
-    match = re.match(r"^([A-Z]{3,6})\s+([A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?)$", clean)
+    # Match "<BUILDING> <ROOM>" (allows 2-8 letter building codes and flexible room IDs)
+    match = re.match(r"^([A-Z]{2,8})\s+([A-Z0-9-]{1,10})$", clean)
     if match:
         return match.group(1), match.group(2)
+    # Match building-only query (e.g., "LUTR")
+    b_only = re.match(r"^([A-Z]{2,8})$", clean)
+    if b_only:
+        return b_only.group(1), ""
     return "", ""
+
+
+def Location(val, rooms=cfg.COURSES):
+    clean_val = (val or "").strip()
+    target_b, target_r = parse_building_room(clean_val)
+    if not target_b:
+        return []
+
+    L_dict = []
+    for row in rooms:
+        raw_loc = str(getattr(row, "location", "") or "").strip()
+        if not raw_loc:
+            continue
+        for loc in [x.strip() for x in raw_loc.split(";") if x.strip()]:
+            loc_b, loc_r = parse_building_room(loc)
+            if loc_b == target_b and (not target_r or loc_r == target_r):
+                L_dict.append(row)
+                break
+    return L_dict
 
 
 # ==============================
