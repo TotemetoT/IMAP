@@ -786,12 +786,6 @@ function setupSearchHandlers() {
 
             if (filterType === "location") {
                 const normalizedQuery = queryVal.replace(/\s+/g, " ").toUpperCase();
-                const isValidBuildingRoom = /^[A-Z]{3,6}\s+[A-Z]?\d{3,5}(?:-[A-Z0-9]+|[A-Z])?$/.test(normalizedQuery);
-
-                if (!isValidBuildingRoom) {
-                    searchResults.textContent = "No results found matching your criteria.";
-                    return;
-                }
 
                 const locationUrl = new URL(`${RENDER_API_URL}/api/search`);
                 locationUrl.searchParams.append("type", "location");
