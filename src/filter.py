@@ -58,10 +58,13 @@ def parse_building_room(location_str):
     return "", ""
 
 
-def Location(val, rooms=cfg.COURSES):
+def Location(val, rooms=None):
+    if rooms is None:
+        rooms = cfg.COURSES
+
     clean_val = (val or "").strip()
     target_b, target_r = parse_building_room(clean_val)
-    if not target_b:
+    if not target_b or not target_r:
         return []
 
     L_dict = []
@@ -71,7 +74,7 @@ def Location(val, rooms=cfg.COURSES):
             continue
         for loc in [x.strip() for x in raw_loc.split(";") if x.strip()]:
             loc_b, loc_r = parse_building_room(loc)
-            if loc_b == target_b and (not target_r or loc_r == target_r):
+            if loc_b == target_b and loc_r == target_r:
                 L_dict.append(row)
                 break
     return L_dict
