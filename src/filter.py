@@ -133,25 +133,6 @@ def CRN(val):
     return None
 
 
-def Location(val, rooms=cfg.COURSES):
-    clean_val = (val or "").strip()
-    target_b, target_r = parse_building_room(clean_val)
-    if not target_b or not target_r:
-        return []
-
-    L_dict = []
-    for row in rooms:
-        raw_loc = str(getattr(row, "location", "") or "").strip()
-        if not raw_loc:
-            continue
-        for loc in [x.strip() for x in raw_loc.split(";") if x.strip()]:
-            loc_b, loc_r = parse_building_room(loc)
-            if loc_b == target_b and loc_r == target_r:
-                L_dict.append(row)
-                break
-    return L_dict
-
-
 def Time(t, d):
     t = int(t)
     courses = cfg.COURSES
